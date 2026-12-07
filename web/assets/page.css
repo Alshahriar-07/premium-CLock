@@ -1,0 +1,90 @@
+/* Page CSS: only what sits inside a visual and the kit does not carry.
+   The clock is the product itself, drawn from the skin's own PNGs at the skin's own geometry. */
+
+/* ---- the clock ------------------------------------------------------------------ */
+.clock {
+  --s: 1;                       /* the skin's Scale variable, 0.5 to 2 */
+  display: flex; flex-direction: column; align-items: center;
+  width: max-content; margin-inline: auto;
+}
+.clock__row { display: flex; align-items: flex-end; gap: 0; }
+.clock__row + .clock__row { margin-top: calc(-14px * var(--s)); }
+.clock img { display: block; height: calc(216px * var(--s)); width: auto; }
+
+/* ---- the desktop the skin sits on ----------------------------------------------- */
+.desk {
+  position: relative; display: grid; place-items: center;
+  border-radius: var(--r-lg); overflow: hidden;
+  background: radial-gradient(120% 90% at 50% -10%, #232936 0%, #12151b 46%, #08090b 100%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06);
+}
+.desk--hero { height: 100%; padding: var(--s-4); }
+.desk--stage { padding: var(--s-5); }
+
+/* ---- 2 · the size: one clock, one control --------------------------------------- */
+.size-demo { margin-top: var(--s-6); display: grid; justify-items: center; gap: var(--s-5); }
+.size-demo .desk { width: 100%; }
+.size-ctl { display: grid; justify-items: center; gap: var(--s-2); width: min(420px, 100%); }
+.size-ctl input[type="range"] { width: 100%; height: 32px; margin: 0; accent-color: var(--p-action); cursor: ew-resize; }
+.size-ctl__read { margin: 0; font-size: var(--t-body); }
+.size-ctl__read b { font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* ---- card panels ---------------------------------------------------------------- */
+.panel--tight { --p-h: 168px; display: grid; place-items: center; background: var(--p-surface); }
+.code { margin: 0; font: 400 13px/1.75 var(--font-mono); color: var(--p-ink); white-space: pre; }
+.code__k { color: var(--p-muted); }
+.code--files { font-size: 13px; line-height: 1.8; }
+.cards-3 .card { gap: var(--s-3); }
+
+/* ---- 4 · four real times -------------------------------------------------------- */
+.stats { display: grid; gap: var(--s-5); align-content: start; }
+.stat { border-top: 1px solid var(--line); padding-top: var(--s-3); display: grid; gap: var(--s-1); }
+.specimens {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-6);
+  margin-top: var(--s-8); padding-top: var(--s-6); border-top: 1px solid var(--line);
+}
+.specimen { display: grid; place-items: center; }
+
+/* ---- 5 · questions -------------------------------------------------------------- */
+.faq-grid { row-gap: 0; }
+
+/* ---- closing -------------------------------------------------------------------- */
+.close-word { row-gap: var(--s-6); }
+.close-word__act { display: flex; align-items: flex-end; justify-content: flex-end; }
+.close-word__name {
+  font: var(--display-weight) clamp(40px, 9.4vw, 158px)/0.94 var(--font-display);
+  letter-spacing: var(--display-tracking-xl); color: var(--p-ink);
+  margin: var(--s-7) 0 0; white-space: nowrap;
+}
+.footer-cols {
+  display: grid; grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr));
+  gap: var(--s-6); margin-top: var(--s-7); padding-top: var(--s-5);
+  border-top: 1px solid var(--line);
+}
+.footer-cols__col { display: grid; gap: var(--s-2); align-content: start; }
+.footer-cols__col h3 { margin: 0 0 var(--s-1); font: 500 var(--t-label)/1.4 var(--font-text); color: var(--p-muted); }
+.footer-cols__col a, .footer-cols__col p { font-size: var(--t-body); margin: 0; }
+.legal {
+  display: flex; justify-content: space-between; gap: var(--s-4);
+  margin-top: var(--s-5); padding-top: var(--s-4); border-top: 1px solid var(--line);
+  font-size: var(--t-small); color: var(--p-muted);
+}
+.legal a { color: var(--p-muted); }
+
+/* ---- tablet: the three cards and the FAQ need a second screen ------------------- */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #inside { --h: 2; }
+  .footer-cols { grid-template-columns: 1fr 1fr; row-gap: var(--s-6); }
+  .close-word__act { justify-content: flex-start; align-items: flex-start; }
+  .close-word__name { white-space: normal; }
+  .specimens { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-5); }
+}
+
+/* ---- phone ---------------------------------------------------------------------- */
+@media (max-width: 639px) {
+  #inside { --h: 1; --hm: 2; }
+  .desk--stage { padding: var(--s-4); }
+  .specimens { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--s-6); padding-top: var(--s-5); }
+  .footer-cols { grid-template-columns: 1fr; }
+  .close-word__name { font-size: clamp(30px, 10.5vw, 52px); white-space: normal; }
+}
