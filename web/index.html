@@ -96,7 +96,7 @@
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5">
-          <h2 id="size-h">Scroll to set the size. <span class="muted">It stays where you leave it.</span></h2>
+          <h2 id="size-h">The wheel sets the size. <span class="muted">It stays where you leave it.</span></h2>
           <p style="margin-top:var(--s-4)">One notch is 5%. The clock grows to 200% and stops there, and it will not go under 50%. Every dimension comes from that single number, so the digits keep their proportions and both rows stay centred.</p>
           <div class="size-ctl">
             <label class="t-label" for="scale">Scale</label>
@@ -124,7 +124,7 @@
           <h2 id="minute-h">Every minute of the day draws the same</h2>
           <p style="margin-top:var(--s-4)">Two digits above, two below, on one axis. Each row is centred on that axis rather than pinned to a corner, so a narrow 1 and a wide 0 leave the same 4 px between them.</p>
         </div>
-        <div class="span-5 start-8 stats" data-moment="counter-rolls">
+        <div class="span-6 start-7 stats" data-moment="counter-rolls">
           <div class="stat"><p class="t-stat">1440</p><p class="t-small muted">times the four positions can show</p></div>
           <div class="stat"><p class="t-stat">4</p><p class="t-small muted">pixels between the digits of a row, at 100%</p></div>
           <div class="stat"><p class="t-stat">1</p><p class="t-small muted">second between the skin and the taskbar clock</p></div>
@@ -149,6 +149,7 @@
           <div class="faq__item"><h3>Does the size survive a restart?</h3><p>Yes. Each wheel step writes the value to <code>Variables.inc</code>, so the clock comes back at the size you set, in the place you left it.</p></div>
           <div class="faq__item"><h3>How do I install it?</h3><p>Download the package, double-click it and press Install in Rainmeter's Skin Installer. The clock appears in the middle of the desktop and loads itself.</p></div>
           <div class="faq__item"><h3>What if I want to remove it?</h3><p>Unload it in Rainmeter's Manage window and delete the PremiumClock folder from your skins folder. Nothing else was installed.</p></div>
+          <div class="faq__item"><h3>Does the size survive a screen resolution change?</h3><p>Yes. The clock is laid out in pixels from the scale value, so it keeps the same physical size on the desktop and stays on screen when the display changes.</p></div>
         </div>
         <div class="span-6 faq">
           <div class="faq__item"><h3>Can I change the colours or the typeface?</h3><p>The digits are the supplied artwork, so they stay as drawn. The scale, the row spacing and the window position are all variables in <code>Variables.inc</code>.</p></div>
@@ -163,6 +164,7 @@
 
 <footer class="closing" aria-labelledby="close-h">
   <div class="wrap">
+    <div class="close">
     <div class="grid close-word">
       <div class="span-7">
         <h2 id="close-h">Two rows of digits. Nothing else on your desktop.</h2>
@@ -173,6 +175,8 @@
       </div>
     </div>
     <div class="close-word__name" aria-hidden="true">Premium Digital Clock</div>
+    </div>
+    <div class="footer">
     <div class="footer-cols">
       <div class="footer-cols__brand">
         <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Premium Digital Clock</a>
@@ -193,6 +197,7 @@
     <div class="legal">
       <span>© 2026 Alshahriar Sowan</span>
       <span class="legal__links"><a href="LICENSE.txt">MIT</a></span>
+    </div>
     </div>
   </div>
 </footer>

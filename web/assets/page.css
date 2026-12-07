@@ -89,6 +89,10 @@
 
 /* ---- phone ---------------------------------------------------------------------- */
 @media (max-width: 639px) {
+  .nav--centre .nav__bar { display: flex; align-items: center; gap: var(--s-3); }
+  .nav--centre .nav__logo { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nav--centre .nav__links { display: none; }
+  .nav--centre .nav__toggle { flex: none; }
   #size { --h: 1; --hm: 1; }
   .desk--stage { min-height: 0; }
   .nav--centre .nav__actions { display: none; }
@@ -100,3 +104,10 @@
   .footer-cols { grid-template-columns: 1fr; }
   .close-word__name { font-size: clamp(30px, 10.5vw, 52px); white-space: normal; }
 }
+
+/* the close and its directory: two in-flow blocks inside footer.closing > .wrap */
+.close { display: grid; }
+.footer { display: grid; }
+
+/* the hero's own line is body text, so it holds the full ink (7:1), not the label grey */
+.hero--centred .hero__lead { color: var(--p-ink); }
