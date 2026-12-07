@@ -5,8 +5,8 @@
    "width": 1440,
    "height": 900,
    "navH": 72,
-   "scrollHeight": 5400,
-   "screens": 6,
+   "scrollHeight": 4500,
+   "screens": 5,
    "sections": [
     {
      "n": 1,
@@ -43,7 +43,7 @@
     {
      "n": 3,
      "tag": "section",
-     "id": "inside",
+     "id": "minute",
      "cls": "section",
      "top": 1800,
      "h": 900,
@@ -59,7 +59,7 @@
     {
      "n": 4,
      "tag": "section",
-     "id": "minute",
+     "id": "questions",
      "cls": "section",
      "top": 2700,
      "h": 900,
@@ -74,9 +74,9 @@
     },
     {
      "n": 5,
-     "tag": "section",
-     "id": "questions",
-     "cls": "section",
+     "tag": "footer",
+     "id": "",
+     "cls": "closing",
      "top": 3600,
      "h": 900,
      "hScreens": 1,
@@ -87,26 +87,10 @@
        "scrollY": 3600
       }
      ]
-    },
-    {
-     "n": 6,
-     "tag": "footer",
-     "id": "",
-     "cls": "closing",
-     "top": 4500,
-     "h": 900,
-     "hScreens": 1,
-     "offGrid": 0,
-     "tiles": [
-      {
-       "file": "desktop-sec-06-a.jpg",
-       "scrollY": 4500
-      }
-     ]
     }
    ],
    "consoleErrors": []
   }
  },
- "at": "2026-12-07T19:38:23.235Z"
+ "at": "2026-12-07T19:44:14.755Z"
 }

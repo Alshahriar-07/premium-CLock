@@ -2,7 +2,7 @@
 <!-- kind: software (page-type software, site-kind software)
      deal: palette white-signal-red · type onest · hero centred · nav-centre · footer-columns
            close-word · rhythm surface-pairs · buttons arrow · mark ring · moment counter-rolls
-     plan: hero 1 · #size 1 · #inside 1 (2 at 768, 2 at 390) · #minute 1 · #questions 1 · footer.closing 1 -->
+     plan: hero 1 · #size 1 · #minute 1 · #questions 1 · footer.closing 1 -->
 <html lang="en" data-type="software" data-radius="soft" data-buttons="arrow" data-motion>
 <head>
 <meta charset="utf-8">
@@ -56,7 +56,6 @@
     <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Premium Digital Clock</a>
     <nav class="nav__links" aria-label="Main">
       <a class="nav__link" href="#size">Size</a>
-      <a class="nav__link" href="#inside">Skin</a>
       <a class="nav__link" href="#minute">Every minute</a>
       <a class="nav__link" href="#questions">Questions</a>
     </nav>
@@ -83,7 +82,7 @@
       </div>
       <div class="hero__window" aria-hidden="true">
         <div class="ly-piece desk desk--hero">
-          <div class="clock" data-clock style="--s:.78">
+          <div class="clock" data-clock style="--s:.62">
             <div class="clock__row"><img data-h0 alt=""><img data-h1 alt=""></div>
             <div class="clock__row"><img data-m0 alt=""><img data-m1 alt=""></div>
           </div>
@@ -95,63 +94,29 @@
   <!-- 2 · the size: the skin at 100% and the one control that changes it -->
   <section class="section" id="size" style="--h: 1" aria-labelledby="size-h">
     <div class="wrap">
-      <h2 id="size-h">Scroll to set the size. <span class="muted">It stays where you leave it.</span></h2>
-      <p class="measure" style="margin-top:var(--s-4)">One notch is 5%. The clock grows to 200% and stops there, and it will not go under 50%. Every dimension comes from that single number, so the digits keep their proportions and both rows stay centred.</p>
-      <div class="size-demo">
-        <div class="desk desk--stage">
-          <div class="clock" data-clock data-clock-live style="--s:1">
-            <div class="clock__row"><img data-h0 alt=""><img data-h1 alt=""></div>
-            <div class="clock__row"><img data-m0 alt=""><img data-m1 alt=""></div>
+      <div class="grid grid--top">
+        <div class="span-5">
+          <h2 id="size-h">Scroll to set the size. <span class="muted">It stays where you leave it.</span></h2>
+          <p style="margin-top:var(--s-4)">One notch is 5%. The clock grows to 200% and stops there, and it will not go under 50%. Every dimension comes from that single number, so the digits keep their proportions and both rows stay centred.</p>
+          <div class="size-ctl">
+            <label class="t-label" for="scale">Scale</label>
+            <input id="scale" type="range" min="50" max="200" step="5" value="100" data-scale-input>
+            <p class="size-ctl__read"><b data-readout>100%</b> <span class="muted">·</span> <span data-dims>375 × 418 px</span></p>
           </div>
         </div>
-        <div class="size-ctl">
-          <label class="t-label" for="scale">Scale</label>
-          <input id="scale" type="range" min="50" max="200" step="5" value="100" data-scale-input>
-          <p class="size-ctl__read"><b data-readout>100%</b> <span class="muted">·</span> <span data-dims>375 × 418 px</span></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3 · what is inside the skin: three cards, each holding a real piece of it -->
-  <section class="section" id="inside" style="--h: 1" aria-labelledby="inside-h">
-    <div class="wrap">
-      <h2 id="inside-h">Four digits, one second behind your taskbar</h2>
-      <div class="grid cards-3" style="margin-top:var(--s-7)">
-        <article class="card card--open span-4">
-          <div class="panel panel--tight">
-            <div class="clock" data-clock data-clock-static="0941" style="--s:.3" aria-hidden="true">
+        <div class="span-6 start-7">
+          <div class="desk desk--stage">
+            <div class="clock" data-clock data-clock-live style="--s:1">
               <div class="clock__row"><img data-h0 alt=""><img data-h1 alt=""></div>
               <div class="clock__row"><img data-m0 alt=""><img data-m1 alt=""></div>
             </div>
           </div>
-          <h3>Two rows, always two digits</h3>
-          <p>Each position is its own image meter. The hour and the minute are split into tens and units, so 00:09 keeps its leading zero and no combined picture is needed.</p>
-        </article>
-        <article class="card card--open span-4">
-          <div class="panel panel--tight">
-            <pre class="code"><span class="code__k">Measure</span>=Time
-<span class="code__k">Format</span>=%H</pre>
-          </div>
-          <h3>Your Windows time, not a preset</h3>
-          <p>Rainmeter's own Time measure reads the local clock, so the skin follows your timezone, the daylight-saving switch and any manual change you make.</p>
-        </article>
-        <article class="card card--open span-4">
-          <div class="panel panel--tight">
-            <pre class="code code--files">PremiumClock/
-  PremiumClock.ini
-  @Resources/
-    Variables.inc
-    Assets/0.png … 9.png</pre>
-          </div>
-          <h3>Nothing to install beside it</h3>
-          <p>No plugin, no Lua, no external library. Four image meters, a handful of built-in measures and one text file that holds the scale.</p>
-        </article>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 4 · every minute: four real times, and the dealt moment's figures -->
+  <!-- 3 · every minute: four real times, and the dealt moment's figures -->
   <section class="section" id="minute" style="--h: 1" aria-labelledby="minute-h">
     <div class="wrap">
       <div class="grid grid--top">
@@ -166,15 +131,15 @@
         </div>
       </div>
       <div class="specimens" aria-hidden="true">
-        <div class="specimen"><div class="clock" data-clock data-clock-static="0000" style="--s:.26"><div class="clock__row"><img data-h0 alt=""><img data-h1 alt=""></div><div class="clock__row"><img data-m0 alt=""><img data-m1 alt=""></div></div></div>
-        <div class="specimen"><div class="clock" data-clock data-clock-static="0905" style="--s:.26"><div class="clock__row"><img data-h0 alt=""><img data-h1 alt=""></div><div class="clock__row"><img data-m0 alt=""><img data-m1 alt=""></div></div></div>
-        <div class="specimen"><div class="clock" data-clock data-clock-static="1111" style="--s:.26"><div class="clock__row"><img data-h0 alt=""><img data-h1 alt=""></div><div class="clock__row"><img data-m0 alt=""><img data-m1 alt=""></div></div></div>
-        <div class="specimen"><div class="clock" data-clock data-clock-static="2359" style="--s:.26"><div class="clock__row"><img data-h0 alt=""><img data-h1 alt=""></div><div class="clock__row"><img data-m0 alt=""><img data-m1 alt=""></div></div></div>
+        <div class="specimen"><div class="clock" data-clock data-clock-static="0000" style="--s:.7"><div class="clock__row"><img data-h0 alt=""><img data-h1 alt=""></div><div class="clock__row"><img data-m0 alt=""><img data-m1 alt=""></div></div></div>
+        <div class="specimen"><div class="clock" data-clock data-clock-static="0905" style="--s:.7"><div class="clock__row"><img data-h0 alt=""><img data-h1 alt=""></div><div class="clock__row"><img data-m0 alt=""><img data-m1 alt=""></div></div></div>
+        <div class="specimen"><div class="clock" data-clock data-clock-static="1111" style="--s:.7"><div class="clock__row"><img data-h0 alt=""><img data-h1 alt=""></div><div class="clock__row"><img data-m0 alt=""><img data-m1 alt=""></div></div></div>
+        <div class="specimen"><div class="clock" data-clock data-clock-static="2359" style="--s:.7"><div class="clock__row"><img data-h0 alt=""><img data-h1 alt=""></div><div class="clock__row"><img data-m0 alt=""><img data-m1 alt=""></div></div></div>
       </div>
     </div>
   </section>
 
-  <!-- 5 · questions: six, in two columns, each answer open -->
+  <!-- 4 · questions: six, in two columns, each answer open -->
   <section class="section" id="questions" style="--h: 1" aria-labelledby="questions-h">
     <div class="wrap">
       <h2 id="questions-h">Questions</h2>
@@ -183,11 +148,13 @@
           <div class="faq__item"><h3>Do I need to install anything else?</h3><p>No. Rainmeter 4.0 or newer on Windows 7 or newer is the whole list. The skin uses only measures Rainmeter already has.</p></div>
           <div class="faq__item"><h3>Does the size survive a restart?</h3><p>Yes. Each wheel step writes the value to <code>Variables.inc</code>, so the clock comes back at the size you set, in the place you left it.</p></div>
           <div class="faq__item"><h3>How do I install it?</h3><p>Download the package, double-click it and press Install in Rainmeter's Skin Installer. The clock appears in the middle of the desktop and loads itself.</p></div>
+          <div class="faq__item"><h3>What if I want to remove it?</h3><p>Unload it in Rainmeter's Manage window and delete the PremiumClock folder from your skins folder. Nothing else was installed.</p></div>
         </div>
         <div class="span-6 faq">
           <div class="faq__item"><h3>Can I change the colours or the typeface?</h3><p>The digits are the supplied artwork, so they stay as drawn. The scale, the row spacing and the window position are all variables in <code>Variables.inc</code>.</p></div>
           <div class="faq__item"><h3>Will it show the right time in another country?</h3><p>It reads the Windows clock, not a fixed zone, so it follows whatever timezone the machine is set to and the daylight-saving switch with it.</p></div>
           <div class="faq__item"><h3>What does it cost?</h3><p>Nothing. The skin and its source are MIT licensed; download it, change it, ship it in your own setup.</p></div>
+          <div class="faq__item"><h3>Does it work with a high-DPI screen?</h3><p>Yes. The digits are baked at twice their drawn size, so the largest setting is drawn from full-resolution artwork rather than upscaled pixels.</p></div>
         </div>
       </div>
     </div>
@@ -212,7 +179,7 @@
       </div>
       <div class="footer-cols__col">
         <h3>Skin</h3>
-        <a href="#size">Size</a><a href="#inside">What is inside</a><a href="#questions">Questions</a>
+        <a href="#size">Size</a><a href="#minute">Every minute</a><a href="#questions">Questions</a>
       </div>
       <div class="footer-cols__col">
         <h3>Project</h3>
