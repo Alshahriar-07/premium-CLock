@@ -11,8 +11,9 @@ demo.html
 .taste-skill
 shots
 
-# Design-library reference assets: none of the four site pages reference these.
-# The clock digits (assets/digits/*.png) are the only assets the site loads.
+# Design-library reference assets: none of the site pages reference these.
+# The clock digits (assets/digits/*.png), assets/site.css and assets/glass.js
+# are the only files under assets/ that the site loads.
 assets/backgrounds
 assets/components
 assets/diagrams

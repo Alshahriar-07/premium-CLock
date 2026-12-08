@@ -14,7 +14,12 @@ function send(res, statusCode, payload) {
 }
 
 async function readJsonBody(req) {
-  if (req.body && typeof req.body === "object") return req.body;
+  if (req.body && typeof req.body === "object") {
+    if (Buffer.isBuffer(req.body)) {
+      try { return JSON.parse(req.body.toString("utf8")); } catch { return null; }
+    }
+    return req.body;
+  }
   if (typeof req.body === "string") {
     try { return JSON.parse(req.body); } catch { return null; }
   }
@@ -71,7 +76,6 @@ module.exports = async function handler(req, res) {
         email,
         subject,
         message,
-        from_name: "Premium Digital Clock",
       }),
     });
 
