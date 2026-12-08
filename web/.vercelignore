@@ -1,0 +1,32 @@
+# Local source copies and secrets: never part of the deployed site
+index.old.html
+NEXTINDEX.html
+.env
+.env.example
+seo.mjs
+README.md
+demo.html
+
+# Local tooling / QA artefacts: browser profile, screenshots, scratch output
+.taste-skill
+shots
+
+# Design-library reference assets: none of the four site pages reference these.
+# The clock digits (assets/digits/*.png) are the only assets the site loads.
+assets/backgrounds
+assets/components
+assets/diagrams
+assets/effects
+assets/icons
+assets/layout
+assets/moments
+assets/motion
+assets/objects
+assets/photos
+assets/scenes
+assets/ui
+assets/page.css
+assets/page.js
+assets/starter.html
+assets/system.css
+assets/system.js

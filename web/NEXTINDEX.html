@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rainmeter Clock Skin for Windows – Premium Digital Clock (Free)</title>
+<meta name="description" content="Download a free Rainmeter clock skin for Windows. A minimal two-row digital clock you can resize from 50% to 200%. MIT licensed, easy one-click install.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Rainmeter Clock Skin – Premium Digital Clock">
+<meta property="og:description" content="Hours on top, minutes below. Scroll to resize from 50% to 200%. Free and MIT licensed.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#ededed;--mute:#8f8f96;--line:#1f1f23;--card:#0a0a0b;--m:clamp(20px,4vw,40px);--gap:clamp(96px,12vw,168px)}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;background:#000}
+body{font:400 16px/1.6 Geist,-apple-system,"Segoe UI",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 var(--m)}
+section[id]{scroll-margin-top:80px}
+h1,h2{font-weight:600;text-wrap:balance;background:linear-gradient(#fff 40%,#8b8b93);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+h1{font-size:clamp(46px,8.2vw,104px);line-height:1;letter-spacing:-.055em}
+h2{font-size:clamp(34px,5vw,60px);line-height:1.05;letter-spacing:-.045em;text-align:center}
+h3{font-size:18px;font-weight:600;letter-spacing:-.015em;line-height:1.35}
+.sub{color:var(--mute);font-size:clamp(17px,1.6vw,20px);max-width:32em;margin:16px auto 0;text-align:center;text-wrap:pretty}
+
+header{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:600;font-size:15px;letter-spacing:-.01em;white-space:nowrap}
+nav{display:flex;gap:28px;font-size:14px;color:var(--mute)}
+nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:99px;font-weight:500;font-size:15px;background:#fff;color:#000;transition:background .2s,transform .15s}
+.btn:hover{background:#d4d4d8}
+.btn:active{transform:scale(.97)}
+.btn.small{min-height:36px;padding:0 16px;font-size:14px}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px #333}
+.btn.ghost:hover{background:#141416}
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:32px}
+
+.hero{text-align:center;padding-top:clamp(56px,8vw,96px);position:relative}
+.hero::before{content:"";position:absolute;inset:0 0 auto;height:620px;z-index:-1;background:radial-gradient(50% 60% at 50% 0,rgba(120,119,198,.28),transparent 70%)}
+
+/* desktop demo */
+.demo{margin-top:clamp(48px,6vw,72px)}
+.screen{position:relative;aspect-ratio:16/9.4;border-radius:20px;overflow:hidden;border:1px solid #2a2a30;box-shadow:0 0 0 6px #0c0c0e,0 40px 120px -30px rgba(129,100,255,.45);touch-action:pan-y}
+.paper{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}
+.paper.on{opacity:1}
+.drag{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);cursor:grab;touch-action:none;border-radius:8px}
+.drag:active{cursor:grabbing}
+.taskbar{position:absolute;left:0;right:0;bottom:0;height:7.5%;min-height:26px;background:rgba(12,12,16,.6);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:flex;align-items:center;justify-content:center;gap:1.2%}
+.taskbar i{width:clamp(10px,1.8vw,20px);aspect-ratio:1;border-radius:5px;background:rgba(255,255,255,.28)}
+.taskbar time{position:absolute;right:14px;font-size:clamp(11px,1.2vw,13px);font-variant-numeric:tabular-nums}
+.controls{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;margin-top:28px;font-size:14px;color:var(--mute)}
+.size{display:flex;align-items:center;gap:14px;flex:1;min-width:240px;max-width:440px}
+.size output{color:#fff;width:3.4em;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:44px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:9px;background:#26262b}
+input[type=range]::-moz-range-track{height:4px;border-radius:9px;background:#26262b}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border:0;border-radius:50%;background:#fff}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:#fff}
+.swatches{display:flex;gap:6px;align-items:center}
+.swatches button{min-height:44px;padding:0 14px;border-radius:99px;border:0;background:transparent;color:var(--mute);font:inherit;cursor:pointer}
+.swatches button[aria-pressed=true]{background:#1c1c20;color:#fff}
+
+.clock{--h:100px;display:grid;justify-items:center;row-gap:calc(var(--h)*.04);user-select:none}
+.clock>div{display:flex;gap:calc(var(--h)*.02)}
+.clock svg,.clock img{display:block;height:var(--h);width:auto;pointer-events:none}
+.clock text{font:800 236px Geist,"Segoe UI",sans-serif;fill:#08080a;stroke:#fff;stroke-width:10px;paint-order:stroke;stroke-linejoin:round}
+
+/* bento */
+.block{padding-top:var(--gap)}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:56px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-width:0;transition:border-color .25s}
+.card:hover{border-color:#3a3a42}
+.card p{color:var(--mute);margin-top:6px;font-size:15px}
+.w4{grid-column:span 4}.w3{grid-column:span 3}.w2{grid-column:span 2}
+.big{font-size:clamp(60px,6.6vw,92px);font-weight:600;letter-spacing:-.065em;line-height:1;font-variant-numeric:tabular-nums}
+.glow{background:linear-gradient(120deg,#ff8a5c,#e552a6 50%,#8b6cff);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.minutes{display:flex;justify-content:space-around;align-items:center;gap:12px;background:#ededf0;border-radius:16px;padding:32px 12px}
+.minutes .clock{--h:clamp(44px,5vw,60px);row-gap:6px}
+.file{font:13px/1.9 ui-monospace,Consolas,monospace;background:#000;border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--mute);overflow-wrap:anywhere}
+.file b{color:#fff;font-weight:400}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);margin-top:56px;border-block:1px solid var(--line)}
+.steps li{list-style:none;padding:32px 28px}
+.steps li+li{border-left:1px solid var(--line)}
+.steps p{color:var(--mute);font-size:15px;margin-top:6px}
+
+.faq{max-width:760px;margin:48px auto 0}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:22px 0;font-weight:500;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--mute);font-size:22px;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);padding:0 0 22px;max-width:40em}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;color:var(--ink)}
+
+.end{text-align:center;padding:var(--gap) 0;margin-top:var(--gap);border-top:1px solid var(--line);background:radial-gradient(50% 70% at 50% 100%,rgba(229,82,166,.2),transparent 70%)}
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer span{display:flex;gap:24px}
+footer a:hover{color:#fff}
+
+@media (max-width:860px){
+  nav{display:none}
+  .screen{aspect-ratio:4/5}
+  .w4,.w3,.w2{grid-column:1/-1}
+  .card{padding:24px}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .minutes{display:grid;grid-template-columns:1fr 1fr;justify-items:center;gap:24px}
+  .bento{grid-template-columns:minmax(0,1fr)}
+  .steps li{padding:24px 0}
+  .steps li+li{border-left:0;border-top:1px solid var(--line)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Premium Digital Clock", "description": "Download a free Rainmeter clock skin for Windows. A minimal two-row digital clock you can resize from 50% to 200%. MIT licensed, easy one-click install.", "applicationCategory": "DesktopEnhancementApplication", "operatingSystem": "Windows 7 or newer", "softwareRequirements": "Rainmeter 4.0 or newer", "softwareVersion": "1.2.0", "downloadUrl": "https://github.com/Alshahriar-07/premium-CLock/releases/download/v1.2.0/PremiumClock.rmskin", "license": "https://opensource.org/license/mit", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Alshahriar Sowan", "url": "https://alshahriarsayon.vercel.app/"}}</script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">Premium Digital Clock</a>
+    <nav aria-label="Main"><a href="#features">Features</a><a href="#install">Install</a><a href="#questions">Questions</a></nav>
+    <a class="btn small" data-download href="https://github.com/Alshahriar-07/premium-CLock/releases/download/v1.2.0/PremiumClock.rmskin">Download</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <h1>Your desktop,<br>telling time.</h1>
+    <p class="sub">A free Rainmeter clock skin for Windows. Hours on top, minutes below, nothing behind them.</p>
+    <div class="actions">
+      <a class="btn" data-download href="https://github.com/Alshahriar-07/premium-CLock/releases/download/v1.2.0/PremiumClock.rmskin">Download for Windows</a>
+      <a class="btn ghost" data-github href="https://github.com/Alshahriar-07/premium-CLock">View on GitHub</a>
+    </div>
+
+    <div class="demo">
+      <div class="screen" id="screen">
+        <svg class="paper on" viewBox="0 0 1600 940" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2b2a6e"/><stop offset=".45" stop-color="#c0559a"/><stop offset=".75" stop-color="#ff9a6b"/><stop offset="1" stop-color="#ffd29a"/></linearGradient></defs>
+          <rect width="1600" height="940" fill="url(#a)"/><circle cx="1120" cy="560" r="120" fill="#ffe3b0"/>
+          <path d="M0 660 260 520 470 640 760 470 1010 650 1300 500 1600 660V940H0Z" fill="#8a3f7c"/>
+          <path d="M0 760 330 620 620 760 900 650 1210 780 1420 690 1600 750V940H0Z" fill="#4c2663"/>
+          <path d="M0 860C300 760 520 880 820 830S1340 790 1600 870V940H0Z" fill="#1d1238"/>
+        </svg>
+        <svg class="paper" viewBox="0 0 1600 940" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#04252f"/><stop offset=".5" stop-color="#0f8f86"/><stop offset="1" stop-color="#b9f2c4"/></linearGradient></defs>
+          <rect width="1600" height="940" fill="url(#b)"/>
+          <path d="M-50 640C250 300 520 820 850 480S1400 180 1660 330V560C1380 420 1200 640 900 760S280 600-50 900Z" fill="#7ef0c8" opacity=".45"/>
+          <path d="M-50 760C300 520 560 940 920 660S1420 420 1660 560V940H-50Z" fill="#083b46" opacity=".75"/>
+        </svg>
+        <svg class="paper" viewBox="0 0 1600 940" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="1600" height="940" fill="#dfe3f5"/>
+          <circle cx="480" cy="760" r="520" fill="#b9c2f2"/><circle cx="1220" cy="180" r="420" fill="#f6c9d8"/><circle cx="1180" cy="880" r="360" fill="#8f9be6"/>
+        </svg>
+        <div class="drag" id="drag" tabindex="0" role="group" aria-label="Clock preview. Drag or use arrow keys to move."><div class="clock" id="main-clock" data-time="live"></div></div>
+        <div class="taskbar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><time id="tray"></time></div>
+      </div>
+      <div class="controls">
+        <div class="size"><label for="scale">Size</label><input id="scale" type="range" min="50" max="200" step="5" value="100"><output id="pct" for="scale">100%</output></div>
+        <div class="swatches" role="group" aria-label="Wallpaper"><button aria-pressed="true">Dusk</button><button aria-pressed="false">Lagoon</button><button aria-pressed="false">Cloud</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="features">
+    <h2>Small skin. Sharp details.</h2>
+    <div class="bento">
+      <article class="card w4">
+        <div class="minutes" aria-hidden="true"><div class="clock" data-time="0000"></div><div class="clock" data-time="0905"></div><div class="clock" data-time="1111"></div><div class="clock" data-time="2359"></div></div>
+        <div><h3>Every minute lines up</h3><p>Both rows are centred on one axis, so a narrow 1 and a wide 0 sit just as neatly.</p></div>
+      </article>
+      <article class="card w2">
+        <div class="big glow">200%</div>
+        <div><h3>Scroll to resize</h3><p>From 50% to 200%, 5% per wheel notch.</p></div>
+      </article>
+      <article class="card w3">
+        <div class="file">Variables.inc<br><b>scale, row spacing, position</b></div>
+        <div><h3>It stays how you left it</h3><p>Your size is saved, so the clock returns after a restart.</p></div>
+      </article>
+      <article class="card w3">
+        <div class="big">2×</div>
+        <div><h3>Crisp on high-DPI</h3><p>Digits are baked at twice their drawn size.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="block wrap" id="install">
+    <h2>Three steps. Done.</h2>
+    <p class="sub">Needs Rainmeter 4.0 or newer on Windows 7 or newer.</p>
+    <ol class="steps">
+      <li><h3>Download</h3><p>Get the PremiumClock.rmskin package.</p></li>
+      <li><h3>Double-click</h3><p>Rainmeter's Skin Installer opens.</p></li>
+      <li><h3>Press Install</h3><p>The clock appears in the middle of your desktop.</p></li>
+    </ol>
+  </section>
+
+  <section class="block wrap" id="questions">
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>What is a Rainmeter skin?</summary><p>Rainmeter is a free desktop customisation tool for Windows. A skin is a widget it draws on your desktop. Premium Digital Clock is a Rainmeter skin that shows the time.</p></details>
+      <details><summary>Do I need to install anything else?</summary><p>No. Rainmeter 4.0 or newer on Windows 7 or newer is the whole list. The skin uses only measures Rainmeter already has.</p></details>
+      <details><summary>Can I change the colours or the typeface?</summary><p>The digits are the supplied artwork, so they stay as drawn. The scale, the row spacing and the window position are all variables in <code>Variables.inc</code>.</p></details>
+      <details><summary>Does the size survive a screen resolution change?</summary><p>Yes. The clock is laid out in pixels from the scale value, so it keeps the same physical size on the desktop and stays on screen when the display changes.</p></details>
+      <details><summary>Will it show the right time in another country?</summary><p>It reads the Windows clock, so it follows the machine's timezone and daylight-saving switch.</p></details>
+      <details><summary>How do I remove it?</summary><p>Unload it in Rainmeter's Manage window and delete the PremiumClock folder from your skins folder.</p></details>
+      <details><summary>What does it cost?</summary><p>Nothing. The skin and its source are MIT licensed.</p></details>
+    </div>
+  </section>
+
+  <section class="end">
+    <div class="wrap">
+      <h2>Put time on your desktop.</h2>
+      <p class="sub">Version 1.2.0. Free and MIT licensed.</p>
+      <div class="actions"><a class="btn" data-download href="https://github.com/Alshahriar-07/premium-CLock/releases/download/v1.2.0/PremiumClock.rmskin">Download for Windows</a></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 Alshahriar Sowan<span><a data-github href="https://github.com/Alshahriar-07/premium-CLock">GitHub</a><a href="credits.html">Credits</a><a href="LICENSE.txt">Licence</a></span></div></footer>
+
+<script src="config.js"></script>
+<script>
+// Your digit artwork, e.g. "assets/digits/{d}.png". Empty = digits drawn with the font.
+const DIGIT_SRC = "";
+
+const C = window.CLOCK || {};
+if (C.download) document.querySelectorAll("[data-download]").forEach(a => a.href = C.download);
+if (C.github) document.querySelectorAll("[data-github]").forEach(a => a.href = C.github);
+
+const digit = d => DIGIT_SRC
+  ? `<img src="${DIGIT_SRC.replace("{d}", d)}" alt="">`
+  : `<svg viewBox="0 0 160 184" width="160" height="184" aria-hidden="true"><text x="80" y="176" text-anchor="middle">${d}</text></svg>`;
+const tick = () => {
+  const n = new Date(), p = v => String(v).padStart(2, "0"), now = p(n.getHours()) + p(n.getMinutes());
+  document.querySelectorAll(".clock").forEach(el => {
+    const t = el.dataset.time === "live" ? now : el.dataset.time;
+    if (el.dataset.shown === t) return;
+    el.dataset.shown = t;
+    el.innerHTML = `<div>${digit(t[0])}${digit(t[1])}</div><div>${digit(t[2])}${digit(t[3])}</div>`;
+  });
+  document.getElementById("tray").textContent = now.slice(0, 2) + ":" + now.slice(2);
+};
+tick(); setInterval(tick, 1000);
+
+const $ = id => document.getElementById(id);
+const screen = $("screen"), drag = $("drag"), clock = $("main-clock"), slider = $("scale");
+let x = 50, y = 46;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const place = () => {
+  const mx = Math.min(50, drag.offsetWidth / screen.clientWidth * 50), my = Math.min(46, drag.offsetHeight / screen.clientHeight * 50);
+  x = clamp(x, mx, 100 - mx); y = clamp(y, my, Math.max(my, 92 - my));
+  drag.style.left = x + "%"; drag.style.top = y + "%";
+};
+const size = () => {
+  // true proportions: 200% fills the space above the taskbar
+  const max = Math.min(screen.clientHeight * .86 / 2.04, screen.clientWidth * .9 / 1.76);
+  clock.style.setProperty("--h", max * slider.value / 200 + "px");
+  $("pct").textContent = slider.value + "%";
+  place();
+};
+slider.addEventListener("input", size);
+drag.addEventListener("wheel", e => { e.preventDefault(); slider.value = +slider.value + (e.deltaY < 0 ? 5 : -5); size(); }, { passive: false });
+drag.addEventListener("pointerdown", e => {
+  drag.setPointerCapture(e.pointerId);
+  const sx = e.clientX, sy = e.clientY, ox = x, oy = y;
+  drag.onpointermove = m => { x = ox + (m.clientX - sx) / screen.clientWidth * 100; y = oy + (m.clientY - sy) / screen.clientHeight * 100; place(); };
+  drag.onpointerup = drag.onpointercancel = () => drag.onpointermove = null;
+});
+drag.addEventListener("keydown", e => {
+  const m = { ArrowLeft: [-3, 0], ArrowRight: [3, 0], ArrowUp: [0, -3], ArrowDown: [0, 3] }[e.key];
+  if (m) { e.preventDefault(); x += m[0]; y += m[1]; place(); }
+});
+const papers = document.querySelectorAll(".paper"), buttons = document.querySelectorAll(".swatches button");
+buttons.forEach((b, i) => b.addEventListener("click", () => {
+  buttons.forEach((o, j) => { o.setAttribute("aria-pressed", i === j); papers[j].classList.toggle("on", i === j); });
+}));
+new ResizeObserver(size).observe(screen);
+</script>
+</body>
+</html>
