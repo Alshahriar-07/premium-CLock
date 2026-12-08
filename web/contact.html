@@ -46,26 +46,28 @@
     </div>
 
     <div class="card form-panel">
-      <form id="contact-form" action="/api/contact" method="post" novalidate>
+      <form id="contact-form" action="https://api.web3forms.com/submit" method="post" novalidate>
+        <input type="hidden" name="access_key" value="b8feeb6b-6cc1-4b4d-b7a3-6ef4964fc830">
+        <input class="botcheck" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="form-grid">
           <div class="field">
             <label for="name">Full Name</label>
-            <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+            <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="name-error">
             <span class="error" id="name-error" aria-live="polite"></span>
           </div>
           <div class="field">
             <label for="email">Email Address</label>
-            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-error">
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="email-error">
             <span class="error" id="email-error" aria-live="polite"></span>
           </div>
           <div class="field full">
             <label for="subject">Subject</label>
-            <input id="subject" name="subject" type="text" autocomplete="off" required aria-describedby="subject-error">
+            <input id="subject" name="subject" type="text" autocomplete="off" maxlength="150" required aria-describedby="subject-error">
             <span class="error" id="subject-error" aria-live="polite"></span>
           </div>
           <div class="field full">
             <label for="message">Message</label>
-            <textarea id="message" name="message" rows="6" required aria-describedby="message-error"></textarea>
+            <textarea id="message" name="message" rows="6" maxlength="5000" required aria-describedby="message-error"></textarea>
             <span class="error" id="message-error" aria-live="polite"></span>
           </div>
         </div>
@@ -159,15 +161,26 @@ if (C.github) document.querySelectorAll("[data-github]").forEach(a => a.href = C
     setStatus("loading", "Sending your message…");
 
     try {
+      // Post straight to Web3Forms. Its access key is public by design, and the
+      // service rejects submissions relayed through a server-side proxy.
       const payload = Object.fromEntries(fields.map(f => [f.key, f.el.value.trim()]));
-      const res = await fetch("/api/contact", {
+      const accessKey = form.querySelector('input[name="access_key"]');
+      const res = await fetch(form.action, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(payload),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ access_key: accessKey ? accessKey.value : "", ...payload }),
       });
-      let data = {};
-      try { data = await res.json(); } catch {}
-      if (!res.ok || !data.ok) throw new Error(data.error || "Something went wrong. Please try again.");
+      const raw = await res.text();
+      let data = null;
+      try { data = raw ? JSON.parse(raw) : null; } catch {}
+
+      if (!res.ok || !data || data.success !== true) {
+        const provider = data && typeof data.message === "string" ? data.message.trim() : "";
+        if (provider) throw new Error(provider);
+        if (res.status === 429) throw new Error("Too many messages were sent. Please wait a few minutes and try again.");
+        throw new Error("Something went wrong. Please try again.");
+      }
+
       form.reset();
       fields.forEach(f => setError(f.key, ""));
       setStatus("success", "Thanks — your message has been sent. I’ll get back to you soon.");
