@@ -23,6 +23,72 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="/assets/site.css">
+
+<style>
+/* Contact form refinement — keeps the existing site palette and glass theme. */
+.form-panel {
+  padding: clamp(22px, 4vw, 38px);
+  overflow: hidden;
+}
+.form-panel form { width: 100%; }
+.form-intro {
+  display: flex; align-items: flex-start; gap: 14px;
+  margin: 0 0 28px; padding: 0 0 22px;
+  border-bottom: 1px solid var(--line, rgba(255,255,255,.14));
+}
+.form-intro-icon {
+  flex: 0 0 44px; width: 44px; height: 44px;
+  display: grid; place-items: center; border-radius: 14px;
+  color: inherit; background: rgba(255,255,255,.09);
+  border: 1px solid rgba(255,255,255,.13); font-size: 17px;
+}
+.form-intro h2 { margin: 1px 0 5px; font-size: 1.12rem; letter-spacing: -.025em; }
+.form-intro p { margin: 0; opacity: .68; font-size: .9rem; line-height: 1.55; }
+.form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 21px 18px; }
+.field { min-width: 0; }
+.field.full { grid-column: 1 / -1; }
+.field label {
+  display: flex; align-items: center; gap: 8px;
+  margin: 0 0 9px; font-size: .86rem; font-weight: 650;
+  letter-spacing: .01em;
+}
+.field label i { opacity: .58; font-size: .82rem; width: 14px; text-align: center; }
+.field input, .field textarea {
+  display: block; width: 100%; box-sizing: border-box;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 13px; background: rgba(255,255,255,.055);
+  color: inherit; font: inherit; font-size: .94rem;
+  outline: none; transition: border-color .2s, background .2s, box-shadow .2s;
+}
+.field input { min-height: 51px; padding: 0 15px; }
+.field textarea { min-height: 156px; padding: 14px 15px; line-height: 1.65; resize: vertical; }
+.field input::placeholder, .field textarea::placeholder { color: currentColor; opacity: .38; }
+.field input:hover, .field textarea:hover { border-color: rgba(255,255,255,.28); }
+.field input:focus, .field textarea:focus {
+  border-color: currentColor; background: rgba(255,255,255,.085);
+  box-shadow: 0 0 0 3px rgba(255,255,255,.075);
+}
+.field [aria-invalid="true"] { border-color: #e87979; box-shadow: 0 0 0 3px rgba(232,121,121,.1); }
+.field .error { display: block; min-height: 0; margin-top: 6px; color: #f08b8b; font-size: .78rem; }
+.field .error:empty { display: none; }
+.message-meta { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: .76rem; opacity: .55; }
+.form-actions { display: flex; align-items: center; justify-content: flex-end; margin-top: 23px; }
+.form-actions .btn { min-height: 48px; min-width: 166px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 13px; }
+.form-actions .btn:disabled { opacity: .65; cursor: wait; }
+.form-status { min-height: 0; margin: 13px 0 0; padding: 0; font-size: .87rem; line-height: 1.5; }
+.form-status:not(:empty) { padding: 11px 14px; border-radius: 11px; background: rgba(255,255,255,.06); }
+.form-status[data-state="success"] { color: #77d6a0; }
+.form-status[data-state="error"] { color: #f08b8b; }
+.form-status[data-state="loading"] { opacity: .75; }
+@media (max-width: 620px) {
+  .form-panel { padding: 21px 17px; }
+  .form-grid { grid-template-columns: 1fr; gap: 18px; }
+  .field.full { grid-column: auto; }
+  .form-actions { justify-content: stretch; }
+  .form-actions .btn { width: 100%; }
+}
+</style>
+
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ContactPage","name":"Contact – Premium Digital Clock","description":"Get in touch about Premium Digital Clock, a free Rainmeter clock skin for Windows.","url":"https://premiumclock-rmskin.vercel.app/contact","isPartOf":{"@type":"WebSite","name":"Premium Digital Clock","url":"https://premiumclock-rmskin.vercel.app/"}}</script>
 <!--seo-url-->
 <link rel="canonical" href="https://premiumclock-rmskin.vercel.app/contact">
@@ -46,28 +112,36 @@
     </div>
 
     <div class="card form-panel">
+      <div class="form-intro">
+        <span class="form-intro-icon" aria-hidden="true"><i class="fa-regular fa-paper-plane"></i></span>
+        <div>
+          <h2>Send a message</h2>
+          <p>Fill in the details below. I usually respond as soon as I can.</p>
+        </div>
+      </div>
       <form id="contact-form" action="https://api.web3forms.com/submit" method="post" novalidate>
         <input type="hidden" name="access_key" value="b8feeb6b-6cc1-4b4d-b7a3-6ef4964fc830">
         <input class="botcheck" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="form-grid">
           <div class="field">
-            <label for="name">Full Name</label>
-            <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="name-error">
+            <label for="name"><i class="fa-regular fa-user" aria-hidden="true"></i>Full Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" maxlength="100" placeholder="Your full name" required aria-describedby="name-error">
             <span class="error" id="name-error" aria-live="polite"></span>
           </div>
           <div class="field">
-            <label for="email">Email Address</label>
-            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="email-error">
+            <label for="email"><i class="fa-regular fa-envelope" aria-hidden="true"></i>Email Address</label>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" required aria-describedby="email-error">
             <span class="error" id="email-error" aria-live="polite"></span>
           </div>
           <div class="field full">
-            <label for="subject">Subject</label>
-            <input id="subject" name="subject" type="text" autocomplete="off" maxlength="150" required aria-describedby="subject-error">
+            <label for="subject"><i class="fa-solid fa-tag" aria-hidden="true"></i>Subject</label>
+            <input id="subject" name="subject" type="text" autocomplete="off" maxlength="150" placeholder="What would you like to talk about?" required aria-describedby="subject-error">
             <span class="error" id="subject-error" aria-live="polite"></span>
           </div>
           <div class="field full">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="6" maxlength="5000" required aria-describedby="message-error"></textarea>
+            <label for="message"><i class="fa-regular fa-message" aria-hidden="true"></i>Message</label>
+            <textarea id="message" name="message" rows="6" maxlength="5000" placeholder="Write your message here..." required aria-describedby="message-error"></textarea>
+            <div class="message-meta"><span>Share as much detail as you need.</span><span>Max. 5,000 characters</span></div>
             <span class="error" id="message-error" aria-live="polite"></span>
           </div>
         </div>
